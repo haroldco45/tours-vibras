@@ -97,7 +97,7 @@ const T = (id, cat, nombre, nombreEn, desc, descEn, fotos, precio, precioNino, m
   llevar: [], llevarEn: [], extras: [], video: '', destacado: false, oculto: false, ...mas,
 });
 export const muestra = () => [
-  T('rosario', 'mar', 'Islas del Rosario', 'Rosario Islands', 'Un día entre islas de coral, con parada para nadar y almuerzo frente al mar.', 'A day among coral islands, with a swim stop and lunch by the sea.', ['rosario', 'rosario2', 'peces'], 190000, 150000, {
+  T('rosario', 'mar', 'Islas del Rosario', 'Rosario Islands', 'Un día entre islas de coral, con parada para nadar y almuerzo frente al mar.', 'A day among coral islands, with a swim stop and lunch by the sea.', ['peces', 'rosario', 'rosario2'], 190000, 150000, {
     destacado: true, horas: ['08:00'], cupo: 25, anticipacion: 10, duracion: '8 horas', salida: 'Muelle de la Bodeguita',
     incluye: ['Lancha ida y regreso', 'Almuerzo típico', 'Guía'], incluyeEn: ['Round-trip boat', 'Traditional lunch', 'Guide'],
     noIncluye: ['Tasa de uso del muelle', 'Bebidas'], noIncluyeEn: ['Pier fee', 'Drinks'],
@@ -107,10 +107,10 @@ export const muestra = () => [
     horas: ['08:30'], cupo: 40, anticipacion: 8, duracion: '8 horas', salida: 'Recogida en hoteles de Bocagrande y Centro',
     incluye: ['Transporte', 'Almuerzo', 'Coordinador'], incluyeEn: ['Transport', 'Lunch', 'Coordinator'],
     noIncluye: ['Carpas y sillas'], noIncluyeEn: ['Tents and chairs'], llevar: ['Toalla', 'Bloqueador', 'Efectivo'], llevarEn: ['Towel', 'Sunscreen', 'Cash'] }),
-  T('city', 'ciudad', 'City tour en chiva', 'City tour by chiva bus', 'San Felipe, los Zapatos Viejos y el centro histórico en chiva típica.', 'San Felipe fortress, the Old Shoes and the historic centre on a traditional chiva bus.', ['sanfelipe', 'chiva', 'calle'], 70000, 60000, {
+  T('city', 'ciudad', 'City tour en chiva', 'City tour by chiva bus', 'San Felipe, los Zapatos Viejos y el centro histórico en chiva típica.', 'San Felipe fortress, the Old Shoes and the historic centre on a traditional chiva bus.', ['sanfelipe', 'reloj', 'calle'], 70000, 60000, {
     destacado: true, horas: ['09:00', '14:00'], cupo: 35, duracion: '4 horas', salida: 'Recogida en hoteles de Bocagrande',
     incluye: ['Chiva', 'Guía', 'Entrada al castillo'], incluyeEn: ['Chiva bus', 'Guide', 'Fortress ticket'], llevar: ['Gorra', 'Agua', 'Zapatos cómodos'], llevarEn: ['Cap', 'Water', 'Comfortable shoes'] }),
-  T('rumbera', 'noche', 'Chiva rumbera', 'Party chiva', 'Música, animador y paradas para fotos por la Cartagena de noche.', 'Music, a host and photo stops around Cartagena by night.', ['noche', 'chiva'], 45000, 0, {
+  T('rumbera', 'noche', 'Chiva rumbera', 'Party chiva', 'Música, animador y paradas para fotos por la Cartagena de noche.', 'Music, a host and photo stops around Cartagena by night.', ['chiva', 'reloj'], 45000, 0, {
     horas: ['20:00'], cupo: 40, duracion: '2 horas', salida: 'Bocagrande, El Laguito y Torre del Reloj', notaNino: 'Solo mayores de 18 años', soloAdultos: true,
     incluye: ['Recorrido en chiva', 'Animador', 'Paradas para fotos'], incluyeEn: ['Chiva ride', 'Host', 'Photo stops'] }),
   T('totumo', 'naturaleza', 'Volcán del Totumo', 'Totumo mud volcano', 'El baño de lodo más famoso del Caribe, a una hora de la ciudad.', 'The most famous mud bath in the Caribbean, one hour from the city.', ['totumo2', 'totumo'], 110000, 95000, {
@@ -121,7 +121,7 @@ export const muestra = () => [
     horas: ['17:00'], cupo: 30, duracion: '2 horas', salida: 'Muelle de la Bodeguita', incluye: ['Paseo en barco', 'Una bebida'], incluyeEn: ['Boat ride', 'One drink'] }),
   T('getsemani', 'ciudad', 'Getsemaní a pie', 'Getsemaní walking tour', 'Murales, plazas e historias del barrio donde empezó la independencia.', 'Murals, squares and stories of the neighbourhood where independence began.', ['getsemani', 'palenqueras', 'calle'], 40000, 25000, {
     horas: ['10:00', '16:30'], cupo: 15, duracion: '2 horas', salida: 'Plaza de la Trinidad', incluye: ['Guía local'], incluyeEn: ['Local guide'] }),
-  T('lancha', 'mar', 'Lancha privada', 'Private boat', 'La lancha es para tu grupo: tú eliges las paradas.', 'The boat is just for your group: you choose the stops.', ['playa2', 'rosario2'], 1400000, 0, {
+  T('lancha', 'mar', 'Lancha privada', 'Private boat', 'La lancha es para tu grupo: tú eliges las paradas.', 'The boat is just for your group: you choose the stops.', ['playa2', 'peces'], 1400000, 0, {
     por: 'grupo', horas: ['08:00'], cupo: 12, anticipacion: 24, duracion: '8 horas', salida: 'Muelle por confirmar', incluye: ['Lancha con capitán', 'Combustible', 'Chalecos'], incluyeEn: ['Boat with captain', 'Fuel', 'Life jackets'] }),
 ];
 export const demo = () => ({
