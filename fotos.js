@@ -20,9 +20,13 @@ const FOTOS = {
   totumo2: ['Bahenní lázeň El Totumo.jpg', 'Baño de lodo en el Totumo'],
   boquilla: ['Boats in La Boquilla.jpg', 'Canoas en La Boquilla'],
 };
+// Ahorro de créditos de Netlify: el robot guarda en GitHub sin volver a publicar, y la app lee de allá lo que falte aquí.
+const CRUDO = 'https://raw.githubusercontent.com/haroldco45/tours-vibras/main/img/';
 document.addEventListener('error', (e) => {
   const i = e.target; if (i.tagName !== 'IMG') return;
-  const m = /\/img\/([a-z0-9]+)\.jpg$/.exec(i.src);
-  if (m && FOTOS[m[1]] && FOTOS[m[1]][0]) i.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(FOTOS[m[1]][0]) + '?width=960';
+  const k = i.dataset.foto || (/\/img\/([a-z0-9]+)\.jpg$/.exec(i.src) || [])[1], paso = +(i.dataset.paso || 0);
+  i.dataset.foto = k || ''; i.dataset.paso = paso + 1;
+  if (k && FOTOS[k] && paso === 0) i.src = CRUDO + k + '.jpg';
+  else if (k && FOTOS[k] && FOTOS[k][0] && paso === 1) i.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(FOTOS[k][0]) + '?width=960';
   else i.style.visibility = 'hidden';
 }, true);
