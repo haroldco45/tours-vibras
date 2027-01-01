@@ -52,9 +52,10 @@ export function hashClave(clave, sal) { return crypto.scryptSync(String(clave), 
 export function nuevaClave(clave) { const sal = crypto.randomBytes(12).toString('hex'); return { claveSal: sal, claveHash: hashClave(clave, sal) }; }
 const igual = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 // Clave maestra de Vibras Positivas HM: variable de entorno CLAVE_MAESTRA en Netlify
+export const maestraLista = () => (process.env.CLAVE_MAESTRA || '').trim().length >= 6;
 export function esMaestra(clave) {
-  const m = (process.env.CLAVE_MAESTRA || '').trim();
-  if (!m || m.length < 6 || !clave) return false;
+  const m = (process.env.CLAVE_MAESTRA || '').trim(); clave = String(clave || '').trim(); // los teclados de celular agregan espacios
+  if (!maestraLista() || !clave) return false;
   return igual(hashClave(clave, 'maestra'), hashClave(m, 'maestra'));
 }
 export function claveValida(r, clave) {

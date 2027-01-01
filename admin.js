@@ -2,7 +2,7 @@
 let S = null, A = null, tab = 'reservas', RS = [], rango = 'prox', ED = null, sucio = false, ult = '';
 const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], CAT = { mar: 'Mar e islas', ciudad: 'Ciudad', noche: 'Noche', naturaleza: 'Naturaleza', otros: 'Otros planes' };
 const EST = { pendiente: 'Por confirmar', confirmada: 'Confirmada', pagada: 'Pagada', realizada: 'Realizada', cancelada: 'Cancelada' };
-const ERR = { cupo: 'Ya no quedan cupos en esa salida para reactivar la reserva.', red: 'Sin conexión. Inténtalo de nuevo.', clave: 'La agencia o la clave no coinciden.', bloqueado: 'Muchos intentos. Espera 15 minutos.', sesion: 'Vuelve a entrar con tu clave.', demo: 'Este es el panel de demostración: aquí no se guardan cambios.', cambio: 'Alguien guardó cambios desde otro celular. Cierra y vuelve a abrir el panel antes de guardar.', slug: 'El enlace solo lleva minúsculas, números y guiones, mínimo 3.', ocupado: 'Ese enlace ya lo tiene otra agencia.', nombre: 'Escribe el nombre.', celular: 'El WhatsApp debe tener 10 dígitos.', clave_corta: 'La clave debe tener mínimo 6 caracteres.', foto: 'Esa foto no sirvió. Prueba con otra.' };
+const ERR = { sin_maestra: 'El servidor no tiene la clave maestra, o tiene menos de 6 caracteres. Revisa CLAVE_MAESTRA en Netlify.', cupo: 'Ya no quedan cupos en esa salida para reactivar la reserva.', red: 'Sin conexión. Inténtalo de nuevo.', clave: 'La agencia o la clave no coinciden.', bloqueado: 'Muchos intentos. Espera 15 minutos.', sesion: 'Vuelve a entrar con tu clave.', demo: 'Este es el panel de demostración: aquí no se guardan cambios.', cambio: 'Alguien guardó cambios desde otro celular. Cierra y vuelve a abrir el panel antes de guardar.', slug: 'El enlace solo lleva minúsculas, números y guiones, mínimo 3.', ocupado: 'Ese enlace ya lo tiene otra agencia.', nombre: 'Escribe el nombre.', celular: 'El WhatsApp debe tener 10 dígitos.', clave_corta: 'La clave debe tener mínimo 6 caracteres.', foto: 'Esa foto no sirvió. Prueba con otra.' };
 const err = (e) => { aviso(ERR[e.message] || 'Algo falló. Inténtalo de nuevo.'); if (e.message === 'sesion') salir(); };
 const P = (r, b) => api(r, b, S), base = () => `${location.origin}/a/${A.slug}`, hoy = () => R.ahora().fecha;
 const lineas = (v) => String(v || '').split('\n').map((x) => x.trim()).filter(Boolean);
@@ -10,7 +10,7 @@ const copiar = async (t) => { try { await navigator.clipboard.writeText(t); avis
 const qr = (t) => { const q = qrcode(0, 'M'); q.addData(t); q.make(); return q.createSvgTag({ cellSize: 5, margin: 0, scalable: true }); };
 
 function login() {
-  $('#app').innerHTML = `<div class="login"><div class="w"><h1>Panel de la agencia</h1><p class="gris" style="margin:.5rem 0 1.4rem">Reservas, tours, cupos y vendedores.</p><form id="flog"><label class="c">Enlace de tu agencia <small>Lo que va después de /a/</small><input name="slug" autocapitalize="none" autocomplete="username" required></label><label class="c">Clave<input name="clave" type="password" autocomplete="current-password" required></label><button class="btn ancho">Entrar</button></form><p style="margin-top:1rem"><button class="btn linea ancho" id="vdemo">Ver el panel de demostración</button></p></div></div>`;
+  $('#app').innerHTML = `<div class="login"><div class="w"><h1>Panel de la agencia</h1><p class="gris" style="margin:.5rem 0 1.4rem">Reservas, tours, cupos y vendedores.</p><form id="flog"><label class="c">Enlace de tu agencia <small>Lo que va después de /a/</small><input name="slug" autocapitalize="none" autocomplete="username" required></label><label class="c">Clave<input name="clave" type="password" autocomplete="current-password" required></label><label class="check" style="margin-top:-.6rem"><input type="checkbox" id="verclave">Mostrar la clave</label><button class="btn ancho">Entrar</button></form><p style="margin-top:1rem"><button class="btn linea ancho" id="vdemo">Ver el panel de demostración</button></p></div></div>`;
 }
 function salir() { S = null; A = null; try { sessionStorage.removeItem('tv_s'); localStorage.removeItem('tv_sesion'); } catch {} login(); }
 async function entrar(slug, clave) {
@@ -156,6 +156,7 @@ document.addEventListener('click', async (e) => {
   } catch (x) { err(x); }
 });
 document.addEventListener('change', async (e) => {
+  if (e.target.id === 'verclave') { $('#flog [name=clave]').type = e.target.checked ? 'text' : 'password'; return; }
   const t = e.target, d = t.dataset;
   try {
     if (d.est) { const r = RS.find((x) => x.cod === d.est), v = t.value; if (v === 'cancelada' && !confirm('¿Cancelar la reserva completa? Se liberan los cupos.')) { t.value = r.estado; return; } try { Object.assign(r, (await P('admin/estado', { cod: d.est, estado: v })).reserva); aviso('Estado guardado. Avísale al cliente por WhatsApp.'); } finally { vista(); } }

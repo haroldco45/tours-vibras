@@ -1,6 +1,6 @@
 // API de Tours Vibras — reservas para agencias de turismo. Netlify Functions + Blobs · Vibras Positivas HM
 import crypto from 'node:crypto';
-import { abrirStore, leer, json, error, nuevoId, limpiarCel, slugOk, RESERVADOS, txt, num, nuevaClave, claveValida, esMaestra,
+import { abrirStore, leer, json, error, nuevoId, limpiarCel, slugOk, RESERVADOS, txt, num, nuevaClave, claveValida, esMaestra, maestraLista,
   BASE, activa, publico, sinClave, muestra, demo, reservasDemo, cacheCDN, purgar } from '../lib/datos.mjs';
 const R = globalThis.REGLAS;
 export const config = { path: '/api/*' };
@@ -137,7 +137,7 @@ export default async (req) => {
     /* ===== Entrar ===== */
     if (ruta === 'entrar' && post) {
       const slug = String(b.slug || '').toLowerCase().trim(), clave = String(b.clave || '');
-      if (slug === 'superadmin') return esMaestra(clave) ? json({ super: true }) : error('clave', 401);
+      if (slug === 'superadmin') return !maestraLista() ? error('sin_maestra', 503) : esMaestra(clave) ? json({ super: true }) : error('clave', 401);
       if (slug === 'demo') return json({ ok: true });
       const a = await cargar(s, slug); if (!a) return error('clave', 401);
       if (a.bloqueoHasta > Date.now()) return error('bloqueado', 429);
