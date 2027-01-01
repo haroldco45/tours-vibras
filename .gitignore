@@ -1,0 +1,4 @@
+node_modules
+.netlify
+.datos
+__pycache__
